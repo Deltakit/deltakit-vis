@@ -1,0 +1,255 @@
+{
+  "type": "control_flow",
+  "ops": [
+    {
+      "type": "node",
+      "id": "n0",
+      "category": "op",
+      "kind": "log_asm.patch_dec",
+      "op_name": "log_asm.patch_dec",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v0"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n1",
+      "category": "op",
+      "kind": "log_asm.patch_dec",
+      "op_name": "log_asm.patch_dec",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v1"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n2",
+      "category": "op",
+      "kind": "arith.constant",
+      "op_name": "arith.constant",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v2"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n3",
+      "category": "scf",
+      "kind": "while",
+      "op_name": "scf.while",
+      "alias": "condition",
+      "parent": null,
+      "regions": [
+        "r0",
+        "r1"
+      ],
+      "condition": "v2",
+      "condition_expression": "true",
+      "results": [
+        "v3",
+        "v4"
+      ],
+      "inputs": [
+        "v0",
+        "v1"
+      ],
+      "operation_count": 2
+    },
+    {
+      "type": "node",
+      "id": "n4",
+      "category": "op",
+      "kind": "log_asm.meas_stab",
+      "op_name": "log_asm.meas_stab",
+      "alias": null,
+      "parent": "r0",
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v7"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n5",
+      "category": "scf",
+      "kind": "condition",
+      "op_name": "scf.condition",
+      "alias": "condition",
+      "parent": "r0",
+      "regions": [],
+      "condition": "v2",
+      "condition_expression": "true",
+      "results": [],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n6",
+      "category": "op",
+      "kind": "log_asm.meas_stab",
+      "op_name": "log_asm.meas_stab",
+      "alias": null,
+      "parent": "r1",
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v10"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "region",
+      "id": "r0",
+      "role": "before",
+      "alias": "check",
+      "owner": "n3",
+      "arguments": [
+        "v5",
+        "v6"
+      ],
+      "results": []
+    },
+    {
+      "type": "region",
+      "id": "r1",
+      "role": "after",
+      "alias": "do",
+      "owner": "n3",
+      "arguments": [
+        "v8",
+        "v9"
+      ],
+      "results": [
+        "v10",
+        "v9"
+      ]
+    },
+    {
+      "type": "edge",
+      "value": "v0",
+      "label": "p0",
+      "valueType": "!log_asm.patch.rot_planar<size=(3, 3), location=(0.0, 0.0), orient=v_z>",
+      "kind": "quantum",
+      "source": "n0",
+      "sourceIndex": 0,
+      "target": "n3",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v1",
+      "label": "q0",
+      "valueType": "!log_asm.patch.rot_planar<size=(1, 3), location=(4.0, 0.0), orient=v_z>",
+      "kind": "quantum",
+      "source": "n1",
+      "sourceIndex": 0,
+      "target": "n3",
+      "targetIndex": 1
+    },
+    {
+      "type": "edge",
+      "value": "v6",
+      "label": "qi",
+      "valueType": "!log_asm.patch.rot_planar<size=(1, 3), location=(4.0, 0.0), orient=v_z>",
+      "kind": "quantum",
+      "source": "r0",
+      "sourceIndex": 1,
+      "target": "n4",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v2",
+      "label": "condition",
+      "valueType": "i1",
+      "kind": "classical",
+      "source": "n2",
+      "sourceIndex": 0,
+      "target": "n5",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v5",
+      "label": "pi",
+      "valueType": "!log_asm.patch.rot_planar<size=(3, 3), location=(0.0, 0.0), orient=v_z>",
+      "kind": "quantum",
+      "source": "r0",
+      "sourceIndex": 0,
+      "target": "n5",
+      "targetIndex": 1
+    },
+    {
+      "type": "edge",
+      "value": "v7",
+      "label": "qi0",
+      "valueType": "!log_asm.patch.rot_planar<size=(1, 3), location=(4.0, 0.0), orient=v_z>",
+      "kind": "quantum",
+      "source": "n4",
+      "sourceIndex": 0,
+      "target": "n5",
+      "targetIndex": 2
+    },
+    {
+      "type": "edge",
+      "value": "v8",
+      "label": "pii",
+      "valueType": "!log_asm.patch.rot_planar<size=(3, 3), location=(0.0, 0.0), orient=v_z>",
+      "kind": "quantum",
+      "source": "r1",
+      "sourceIndex": 0,
+      "target": "n6",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v10",
+      "label": "pi0",
+      "valueType": "!log_asm.patch.rot_planar<size=(3, 3), location=(0.0, 0.0), orient=v_z>",
+      "kind": "quantum",
+      "source": "n6",
+      "sourceIndex": 0,
+      "target": "r1",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v9",
+      "label": "qii",
+      "valueType": "!log_asm.patch.rot_planar<size=(1, 3), location=(4.0, 0.0), orient=v_z>",
+      "kind": "quantum",
+      "source": "r1",
+      "sourceIndex": 1,
+      "target": "r1",
+      "targetIndex": 1
+    }
+  ]
+}

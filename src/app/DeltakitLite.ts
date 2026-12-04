@@ -2,7 +2,7 @@ import { createPatchRenderer, type PatchRenderer } from '@/patch/lite/renderPatc
 import { createResizeFill } from '@/three/renderer/createResizeFill';
 import { createSurfaceLayerResolver } from '@/three/renderer/surfaceLayering';
 import type { VisualisationData } from '@/types/visualisationData';
-import { isLogicalPatchData } from '@/types/visualisationData';
+import { isControlFlowData, isLogicalPatchData } from '@/types/visualisationData';
 import { createSurface } from '@/three/renderer/createSurface';
 import { createSides } from '@/three/renderer/createSides';
 import { createStep } from '@/three/renderer/createStep';
@@ -38,9 +38,14 @@ export default class Deltakit {
 
   /**
    * Render a payload, dispatching on its top-level `type`:
-   * `logical_patch` renders the 2D patch, anything else the 3D spacetime view.
+   * `logical_patch` renders the 2D patch, anything else the 3D spacetime view. The
+   * control-flow graph needs the full build.
    */
   public render(data: VisualisationData): void {
+    if (isControlFlowData(data)) {
+      console.warn('deltakit-visualise: the control-flow view is not available in the lite build.');
+      return;
+    }
     if (isLogicalPatchData(data)) {
       this.renderPatch(data.ops);
       return;

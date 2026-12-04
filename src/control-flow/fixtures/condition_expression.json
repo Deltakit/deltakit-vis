@@ -1,0 +1,447 @@
+{
+  "type": "control_flow",
+  "ops": [
+    {
+      "type": "node",
+      "id": "n0",
+      "category": "op",
+      "kind": "arith.constant",
+      "op_name": "arith.constant",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v0"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n1",
+      "category": "op",
+      "kind": "arith.constant",
+      "op_name": "arith.constant",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v1"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n2",
+      "category": "scf",
+      "kind": "while",
+      "op_name": "scf.while",
+      "alias": "below",
+      "parent": null,
+      "regions": [
+        "r0",
+        "r1"
+      ],
+      "condition": "v4",
+      "condition_expression": "count < 3",
+      "results": [
+        "v2"
+      ],
+      "inputs": [
+        "v0",
+        "v1"
+      ],
+      "operation_count": 3
+    },
+    {
+      "type": "node",
+      "id": "n3",
+      "category": "op",
+      "kind": "arith.cmpi",
+      "op_name": "arith.cmpi",
+      "alias": null,
+      "parent": "r0",
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v4"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n4",
+      "category": "scf",
+      "kind": "condition",
+      "op_name": "scf.condition",
+      "alias": "below",
+      "parent": "r0",
+      "regions": [],
+      "condition": "v4",
+      "condition_expression": "count < 3",
+      "results": [],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n5",
+      "category": "op",
+      "kind": "arith.constant",
+      "op_name": "arith.constant",
+      "alias": null,
+      "parent": "r1",
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v6"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n6",
+      "category": "op",
+      "kind": "arith.addi",
+      "op_name": "arith.addi",
+      "alias": null,
+      "parent": "r1",
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v7"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n7",
+      "category": "op",
+      "kind": "log_asm.patch_dec",
+      "op_name": "log_asm.patch_dec",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v8"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n8",
+      "category": "op",
+      "kind": "log_asm.prepare",
+      "op_name": "log_asm.prepare",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v9"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n9",
+      "category": "op",
+      "kind": "log_asm.measure",
+      "op_name": "log_asm.measure",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v10"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n10",
+      "category": "op",
+      "kind": "arith.constant",
+      "op_name": "arith.constant",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v11"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n11",
+      "category": "op",
+      "kind": "arith.xori",
+      "op_name": "arith.xori",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v12"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n12",
+      "category": "scf",
+      "kind": "if",
+      "op_name": "scf.if",
+      "alias": "ok",
+      "parent": null,
+      "regions": [
+        "r2",
+        "r3"
+      ],
+      "condition": "v12",
+      "condition_expression": "not bad",
+      "results": [
+        "v13"
+      ],
+      "inputs": [
+        "v10",
+        "v11"
+      ],
+      "operation_count": 0
+    },
+    {
+      "type": "region",
+      "id": "r0",
+      "role": "before",
+      "alias": "check",
+      "owner": "n2",
+      "arguments": [
+        "v3"
+      ],
+      "results": []
+    },
+    {
+      "type": "region",
+      "id": "r1",
+      "role": "after",
+      "alias": "do",
+      "owner": "n2",
+      "arguments": [
+        "v5"
+      ],
+      "results": [
+        "v7"
+      ]
+    },
+    {
+      "type": "region",
+      "id": "r2",
+      "role": "then",
+      "alias": "then",
+      "owner": "n12",
+      "arguments": [],
+      "results": [
+        "v10"
+      ]
+    },
+    {
+      "type": "region",
+      "id": "r3",
+      "role": "else",
+      "alias": "else",
+      "owner": "n12",
+      "arguments": [],
+      "results": [
+        "v11"
+      ]
+    },
+    {
+      "type": "edge",
+      "value": "v0",
+      "label": "c0",
+      "valueType": "i32",
+      "kind": "classical",
+      "source": "n0",
+      "sourceIndex": 0,
+      "target": "n2",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v3",
+      "label": "count",
+      "valueType": "i32",
+      "kind": "classical",
+      "source": "r0",
+      "sourceIndex": 0,
+      "target": "n3",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v1",
+      "label": "c3",
+      "valueType": "i32",
+      "kind": "classical",
+      "source": "n1",
+      "sourceIndex": 0,
+      "target": "n3",
+      "targetIndex": 1
+    },
+    {
+      "type": "edge",
+      "value": "v4",
+      "label": "below",
+      "valueType": "i1",
+      "kind": "classical",
+      "source": "n3",
+      "sourceIndex": 0,
+      "target": "n4",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v3",
+      "label": "count",
+      "valueType": "i32",
+      "kind": "classical",
+      "source": "r0",
+      "sourceIndex": 0,
+      "target": "n4",
+      "targetIndex": 1
+    },
+    {
+      "type": "edge",
+      "value": "v5",
+      "label": "n",
+      "valueType": "i32",
+      "kind": "classical",
+      "source": "r1",
+      "sourceIndex": 0,
+      "target": "n6",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v6",
+      "label": "c1",
+      "valueType": "i32",
+      "kind": "classical",
+      "source": "n5",
+      "sourceIndex": 0,
+      "target": "n6",
+      "targetIndex": 1
+    },
+    {
+      "type": "edge",
+      "value": "v7",
+      "label": "next",
+      "valueType": "i32",
+      "kind": "classical",
+      "source": "n6",
+      "sourceIndex": 0,
+      "target": "r1",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v8",
+      "label": "p0",
+      "valueType": "!log_asm.patch.rot_planar<size=(3, 3), location=(0.0, 0.0), orient=v_z>",
+      "kind": "quantum",
+      "source": "n7",
+      "sourceIndex": 0,
+      "target": "n8",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v9",
+      "label": "p1",
+      "valueType": "!log_asm.patch.rot_planar<size=(3, 3), location=(0.0, 0.0), orient=v_z>",
+      "kind": "quantum",
+      "source": "n8",
+      "sourceIndex": 0,
+      "target": "n9",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v10",
+      "label": "bad",
+      "valueType": "i1",
+      "kind": "classical",
+      "source": "n9",
+      "sourceIndex": 0,
+      "target": "n11",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v11",
+      "label": "true",
+      "valueType": "i1",
+      "kind": "classical",
+      "source": "n10",
+      "sourceIndex": 0,
+      "target": "n11",
+      "targetIndex": 1
+    },
+    {
+      "type": "edge",
+      "value": "v12",
+      "label": "ok",
+      "valueType": "i1",
+      "kind": "classical",
+      "source": "n11",
+      "sourceIndex": 0,
+      "target": "n12",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v10",
+      "label": "bad",
+      "valueType": "i1",
+      "kind": "classical",
+      "source": "n9",
+      "sourceIndex": 0,
+      "target": "r2",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v11",
+      "label": "true",
+      "valueType": "i1",
+      "kind": "classical",
+      "source": "n10",
+      "sourceIndex": 0,
+      "target": "r3",
+      "targetIndex": 0
+    }
+  ]
+}

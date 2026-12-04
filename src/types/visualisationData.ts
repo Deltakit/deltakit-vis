@@ -1,5 +1,8 @@
 import type { RenderData } from './renderData';
 import type { PatchRenderData } from '@/patch/types';
+import type { ControlFlowData } from './controlFlowData';
+
+export type { ControlFlowData };
 
 /**
  * Spacetime (3D logical-assembly) payload.
@@ -21,9 +24,14 @@ export interface LogicalPatchData {
 }
 
 /** Top-level payload, discriminated by `type`. */
-export type VisualisationData = SpacetimeData | LogicalPatchData;
+export type VisualisationData = SpacetimeData | LogicalPatchData | ControlFlowData;
 
 /** Narrow a payload to the logical-patch variant. */
 export function isLogicalPatchData(data: VisualisationData): data is LogicalPatchData {
     return "type" in data && data.type === "logical_patch";
+}
+
+/** Narrow a payload to the control-flow graph variant. */
+export function isControlFlowData(data: VisualisationData): data is ControlFlowData {
+    return "type" in data && data.type === "control_flow";
 }
