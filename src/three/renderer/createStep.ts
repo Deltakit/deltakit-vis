@@ -37,7 +37,7 @@ export function createStep(
   geometry.addGroup(12, 6, 2);
   geometry.addGroup(18, 6, 1);
 
-  const mesh = new THREE.Mesh(geometry, createSideMaterials(colourScheme, sides, colorProfile));
+  const mesh = new THREE.Mesh(geometry, createSideMaterials(colourScheme, sides, colorProfile, 0.5));
   mesh.position.z = startHeight;
   mesh.userData.owner = createBoxFaceOwner(mesh);
   mesh.add(createSideBorder(geometry, colorProfile));

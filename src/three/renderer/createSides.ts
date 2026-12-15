@@ -41,7 +41,7 @@ export function createSides(
     geometry.addGroup(12, 6, 2);
     geometry.addGroup(18, 6, 1);
 
-    mesh = new THREE.Mesh(geometry, createSideMaterials(colourScheme, sides, colorProfile));
+    mesh = new THREE.Mesh(geometry, createSideMaterials(colourScheme, sides, colorProfile, 0.5));
     mesh.position.z = startHeight;
     mesh.userData.owner = createBoxFaceOwner(mesh);
     mesh.add(createSideBorder(geometry, colorProfile));
@@ -58,6 +58,7 @@ export function createSides(
       colourScheme,
       sides,
       colorProfile,
+      opacity: 0.5,
     });
   }
 

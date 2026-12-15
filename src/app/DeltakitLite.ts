@@ -84,7 +84,7 @@ export default class Deltakit {
       }
 
       for (const op of data.ops) {
-        if (op.type === 'correlation') {
+        if (op.type === 'semisurface' || op.type === 'correlation') {
           try {
             createCorrelation(op, this.surfacesById, sidesById)
               .forEach((mesh) => this.sceneManager!.addToScene(mesh));

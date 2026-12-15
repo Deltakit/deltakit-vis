@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { createCorrelation } from '@/three/renderer/createCorrelation';
 import { createSides } from '@/three/renderer/createSides';
-import type { CorrelationOp, SideOp } from '@/types/renderData';
+import type { CorrelationOp, SemisurfaceOp, SideOp } from '@/types/renderData';
 
 describe('three/renderer/createCorrelation', () => {
   const surfaces = new Map([
@@ -165,5 +165,20 @@ describe('three/renderer/createCorrelation', () => {
   it('reports missing surface endpoints', () => {
     expect(() => createCorrelation(correlation, new Map(), sides))
       .toThrow('missing surfaces for IDs from=from to=to');
+  });
+
+  it('renders semisurface ops and preserves their operation metadata', () => {
+    const semisurface: SemisurfaceOp = {
+      type: 'semisurface',
+      blockId: 'block',
+      op_name: 'log_asm.observable',
+      surfaces: ['X-Z', 'X+Z'],
+      colour: 'RED',
+    };
+    const [mesh] = createCorrelation(semisurface, surfaces, sides);
+    expect(mesh.userData).toMatchObject({
+      meshType: 'semisurface',
+      blockId: 'block',
+    });
   });
 });

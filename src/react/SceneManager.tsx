@@ -73,7 +73,7 @@ export const SceneManager = ({ data, colorProfile, showCoordinate, showGrid, cam
       }
 
       for (const op of data.ops) {
-        if (op.type === 'correlation') {
+        if (op.type === 'semisurface' || op.type === 'correlation') {
           try {
             resultMeshes.push(
               ...createCorrelation(op, surfacesById.current, sidesById, colorProfile)

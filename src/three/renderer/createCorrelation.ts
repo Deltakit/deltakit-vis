@@ -2,11 +2,11 @@ import * as THREE from 'three';
 
 import { colourToHex } from '@/config/colours';
 import { computeSidesParams } from '@/three/sides/computeSidesParams';
-import type { CorrelationOp, SideOp } from '@/types/renderData';
+import type { CorrelationOp, SemisurfaceOp, SideOp } from '@/types/renderData';
 import type { ColorProfile, SurfaceInfo } from '@/types/three';
 
 export function createCorrelation(
-  op: CorrelationOp,
+  op: SemisurfaceOp | CorrelationOp,
   surfacesById: Map<string | number, SurfaceInfo>,
   sidesById: Map<string, SideOp>,
   colorProfile: ColorProfile = 'standard'
@@ -83,7 +83,9 @@ export function createCorrelation(
       side: THREE.DoubleSide,
     })
   );
-  mesh.userData.meshType = 'correlation';
+  mesh.userData.meshType = op.type;
   mesh.userData.blockId = op.blockId;
   return [mesh];
 }
+
+export const createSemisurface = createCorrelation;

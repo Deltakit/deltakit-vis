@@ -17,11 +17,16 @@ export interface SurfaceOp extends BaseOp {
     colour: Colour;
 }
 
-export interface CorrelationOp {
-    type: "correlation";
+export interface SemisurfaceOp {
+    type: "semisurface";
+    op_name?: string;
     blockId: string;
     surfaces: string[];
     colour: 'BLUE' | 'RED';
+}
+
+export interface CorrelationOp extends Omit<SemisurfaceOp, 'type'> {
+    type: "correlation";
 }
 
 export type Sides = { '+X': boolean; '-X': boolean; '+Y': boolean; '-Y': boolean };
@@ -61,7 +66,7 @@ export interface RotateOp extends BaseOp {
     colourScheme: Colour[];
 }
 
-export type Op = SurfaceOp | CorrelationOp | SideOp | ResizeOp | StepOp | RotateOp;
+export type Op = SurfaceOp | SemisurfaceOp | CorrelationOp | SideOp | ResizeOp | StepOp | RotateOp;
 
 export interface RenderData {
     type?: "spacetime";
