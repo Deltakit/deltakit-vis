@@ -22,12 +22,12 @@ export function createSurfaceMesh(params: {
 
   // Create materials for each face of the box in the order of axis directions: +X, -X, +Y, -Y, +Z, -Z
   const materials = [
-    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide }),
-    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide }),
-    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide }),
-    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide }),
-    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide }),
-    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide, opacity: 0.5, transparent: true, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide, opacity: 0.5, transparent: true, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide, opacity: 0.5, transparent: true, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide, opacity: 0.5, transparent: true, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide, opacity: 0.5, transparent: true, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ color: surfaceColour, side: THREE.DoubleSide, opacity: 0.5, transparent: true, depthWrite: false }),
   ];
 
   // We use world Z as the height axis (SceneManager sets camera.up = +Z).

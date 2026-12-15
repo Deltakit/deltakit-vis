@@ -8,7 +8,8 @@ import type { Sides } from '@/types/renderData';
 export function createSideMaterials(
   colourScheme: string[],
   sides: Sides | undefined,
-  colorProfile: ColorProfile
+  colorProfile: ColorProfile,
+  opacity?: number
 ): THREE.MeshBasicMaterial[] {
   const faceColours =
     colourScheme.length >= 4
@@ -16,6 +17,7 @@ export function createSideMaterials(
       : [colourScheme[0], colourScheme[0], colourScheme[1], colourScheme[1]];
   const faces: (keyof Sides)[] = ['+X', '-X', '+Y', '-Y'];
   const isVisible = (side: keyof Sides) => (sides ? sides[side] : true);
+  const finalOpacity = opacity ?? 1;
 
   return faces.map(
     (face, i) =>
@@ -23,6 +25,9 @@ export function createSideMaterials(
         color: colourToHex(faceColours[i], colorProfile),
         visible: isVisible(face),
         side: THREE.DoubleSide,
+        opacity: finalOpacity,
+        transparent: finalOpacity < 1,
+        depthWrite: finalOpacity === 1,
       })
   );
 }
@@ -43,8 +48,9 @@ export function createSidesMesh(params: {
   colourScheme: string[]; // [colourForX, colourForY] or [+X, -X, +Y, -Y]
   sides?: Sides;
   colorProfile?: ColorProfile;
+  opacity?: number;
 }): THREE.Mesh {
-  const { dimensions, coordinates, colourScheme, sides, colorProfile = 'standard' } = params;
+  const { dimensions, coordinates, colourScheme, sides, colorProfile = 'standard', opacity } = params;
 
   const [width, depth, height] = dimensions;
   const [x, y, z] = coordinates;
@@ -54,7 +60,7 @@ export function createSidesMesh(params: {
 
   const mesh = new THREE.Mesh(
     geometry,
-    createSideMaterials(colourScheme, sides, colorProfile)
+    createSideMaterials(colourScheme, sides, colorProfile, opacity)
   );
   mesh.position.set(x + width / 2, y + depth / 2, z + height / 2);
   mesh.userData.owner = createBoxFaceOwner(mesh);
