@@ -6,6 +6,7 @@ import Deltakit from '@/app/Deltakit';
 import type { RenderData } from '@/types/renderData';
 import type { PatchRenderData } from '@/patch/types';
 import type { LogicalPatchData } from '@/types/visualisationData';
+import { CONTROL_FLOW_FIXTURES } from '@/control-flow/fixtures';
 
 // Mock @react-three/fiber Canvas so jsdom doesn't need WebGL
 vi.mock('@react-three/fiber', () => ({
@@ -117,6 +118,14 @@ describe('app/Deltakit', () => {
     expect(() => deltakit.render(data)).not.toThrow();
     expect(info).toHaveBeenCalledWith(expect.stringContaining('round 1'));
     info.mockRestore();
+  });
+
+  it("render() dispatches a 'control_flow' payload to the control-flow view", async () => {
+    const deltakit = await makeDeltakit();
+    deltakit.render(CONTROL_FLOW_FIXTURES.while);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(container.querySelector('[data-testid="cf-diagram"]')).not.toBeNull();
+    expect(container.querySelector('[data-testid="cf-scf-n1"]')).not.toBeNull();
   });
 
   it('throws when container id is not found', async () => {

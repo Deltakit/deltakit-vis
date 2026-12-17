@@ -1,0 +1,198 @@
+{
+  "type": "control_flow",
+  "ops": [
+    {
+      "type": "node",
+      "id": "n0",
+      "category": "op",
+      "kind": "qcore.alloc_qubit",
+      "op_name": "qcore.alloc_qubit",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v0"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n1",
+      "category": "scf",
+      "kind": "while",
+      "op_name": "scf.while",
+      "alias": null,
+      "parent": null,
+      "regions": [
+        "r0",
+        "r1"
+      ],
+      "condition": "v4",
+      "condition_expression": null,
+      "results": [
+        "v1",
+        "v2"
+      ],
+      "inputs": [
+        "v0"
+      ],
+      "operation_count": 2
+    },
+    {
+      "type": "node",
+      "id": "n2",
+      "category": "op",
+      "kind": "func.call",
+      "op_name": "func.call",
+      "alias": "flip",
+      "parent": "r0",
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v4",
+        "v5"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n3",
+      "category": "scf",
+      "kind": "condition",
+      "op_name": "scf.condition",
+      "alias": null,
+      "parent": "r0",
+      "regions": [],
+      "condition": "v4",
+      "condition_expression": null,
+      "results": [],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n4",
+      "category": "op",
+      "kind": "func.call",
+      "op_name": "func.call",
+      "alias": "flip",
+      "parent": "r1",
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v8",
+        "v9"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "region",
+      "id": "r0",
+      "role": "before",
+      "alias": "check",
+      "owner": "n1",
+      "arguments": [
+        "v3"
+      ],
+      "results": []
+    },
+    {
+      "type": "region",
+      "id": "r1",
+      "role": "after",
+      "alias": "do",
+      "owner": "n1",
+      "arguments": [
+        "v6",
+        "v7"
+      ],
+      "results": [
+        "v9"
+      ]
+    },
+    {
+      "type": "edge",
+      "value": "v0",
+      "label": "v0",
+      "valueType": "!qcore.qubit_reg<1>",
+      "kind": "quantum",
+      "source": "n0",
+      "sourceIndex": 0,
+      "target": "n1",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v3",
+      "label": "v3",
+      "valueType": "!qcore.qubit_reg<1>",
+      "kind": "quantum",
+      "source": "r0",
+      "sourceIndex": 0,
+      "target": "n2",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v4",
+      "label": "v4",
+      "valueType": "i1",
+      "kind": "classical",
+      "source": "n2",
+      "sourceIndex": 0,
+      "target": "n3",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v5",
+      "label": "v5",
+      "valueType": "!qcore.qubit_reg<1>",
+      "kind": "quantum",
+      "source": "n2",
+      "sourceIndex": 1,
+      "target": "n3",
+      "targetIndex": 1
+    },
+    {
+      "type": "edge",
+      "value": "v4",
+      "label": "v4",
+      "valueType": "i1",
+      "kind": "classical",
+      "source": "n2",
+      "sourceIndex": 0,
+      "target": "n3",
+      "targetIndex": 2
+    },
+    {
+      "type": "edge",
+      "value": "v6",
+      "label": "v6",
+      "valueType": "!qcore.qubit_reg<1>",
+      "kind": "quantum",
+      "source": "r1",
+      "sourceIndex": 0,
+      "target": "n4",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v9",
+      "label": "v9",
+      "valueType": "!qcore.qubit_reg<1>",
+      "kind": "quantum",
+      "source": "n4",
+      "sourceIndex": 1,
+      "target": "r1",
+      "targetIndex": 0
+    }
+  ]
+}

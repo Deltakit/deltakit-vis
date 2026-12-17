@@ -1,0 +1,144 @@
+{
+  "type": "control_flow",
+  "ops": [
+    {
+      "type": "node",
+      "id": "n0",
+      "category": "op",
+      "kind": "qcore.alloc_qubit",
+      "op_name": "qcore.alloc_qubit",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v0"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n1",
+      "category": "op",
+      "kind": "arith.constant",
+      "op_name": "arith.constant",
+      "alias": null,
+      "parent": null,
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v1"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "node",
+      "id": "n2",
+      "category": "scf",
+      "kind": "if",
+      "op_name": "scf.if",
+      "alias": "c0",
+      "parent": null,
+      "regions": [
+        "r0",
+        "r1"
+      ],
+      "condition": "v1",
+      "condition_expression": "true",
+      "results": [
+        "v2"
+      ],
+      "inputs": [
+        "v0"
+      ],
+      "operation_count": 1
+    },
+    {
+      "type": "node",
+      "id": "n3",
+      "category": "unknownOp",
+      "kind": "unknownOp",
+      "op_name": "mystery.op",
+      "alias": null,
+      "parent": "r0",
+      "regions": [],
+      "condition": null,
+      "condition_expression": null,
+      "results": [
+        "v3"
+      ],
+      "inputs": null,
+      "operation_count": null
+    },
+    {
+      "type": "region",
+      "id": "r0",
+      "role": "then",
+      "alias": "then",
+      "owner": "n2",
+      "arguments": [],
+      "results": [
+        "v3"
+      ]
+    },
+    {
+      "type": "region",
+      "id": "r1",
+      "role": "else",
+      "alias": "else",
+      "owner": "n2",
+      "arguments": [],
+      "results": [
+        "v0"
+      ]
+    },
+    {
+      "type": "edge",
+      "value": "v1",
+      "label": "c0",
+      "valueType": "i1",
+      "kind": "classical",
+      "source": "n1",
+      "sourceIndex": 0,
+      "target": "n2",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v0",
+      "label": "q0",
+      "valueType": "!qcore.qubit_reg<1>",
+      "kind": "quantum",
+      "source": "n0",
+      "sourceIndex": 0,
+      "target": "n3",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v3",
+      "label": "q2",
+      "valueType": "!qcore.qubit_reg<1>",
+      "kind": "quantum",
+      "source": "n3",
+      "sourceIndex": 0,
+      "target": "r0",
+      "targetIndex": 0
+    },
+    {
+      "type": "edge",
+      "value": "v0",
+      "label": "q0",
+      "valueType": "!qcore.qubit_reg<1>",
+      "kind": "quantum",
+      "source": "n0",
+      "sourceIndex": 0,
+      "target": "r1",
+      "targetIndex": 0
+    }
+  ]
+}

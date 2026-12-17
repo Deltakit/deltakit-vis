@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deltakit — Control-flow Visualiser</title>
+  <style>
+    html, body, #app { height: 100%; margin: 0; }
+    body { overflow: hidden; }
+    #fixture { position: fixed; top: 16px; right: 16px; z-index: 100; font: 12px ui-monospace, monospace; }
+  </style>
+</head>
+
+<body>
+  <select id="fixture" aria-label="Sample payload"></select>
+  <div id="app"></div>
+  <script type="module" src="/src/main.control-flow.ts"></script>
+</body>
+
+</html>

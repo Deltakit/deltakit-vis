@@ -11,6 +11,8 @@ import { PatchScene } from '@/patch/components/PatchScene';
 import { PatchCameraFit } from '@/patch/components/PatchCameraFit';
 import { CanvasSettings } from '@/react/user-interface/canvas-settings';
 import { Toolbar, type ToolId } from '@/react/user-interface/toolbar';
+import { ControlFlowDiagram } from '@/control-flow/ControlFlowDiagram';
+import type { ControlFlowData } from '@/types/controlFlowData';
 import { SurfaceCodePanel } from '@/react/user-interface/surface-code-panel';
 import { SlicePlanesOverlay } from '@/react/three/SlicePlanesOverlay';
 import { deriveSlices } from '@/react/slices';
@@ -21,6 +23,8 @@ export interface VisualisationWrapperProps {
   spacetimeData?: RenderData;
   /** Per-round patch items; the first round is rendered. */
   patchRounds?: PatchRenderData[];
+  /** Control-flow graph payload; when set, it replaces the other views. */
+  controlFlowData?: ControlFlowData;
   colorProfile?: ColorProfile;
   showCoordinate?: boolean;
   showGrid?: boolean;
@@ -33,6 +37,7 @@ export interface VisualisationWrapperProps {
 export const VisualisationWrapper = ({
   spacetimeData,
   patchRounds,
+  controlFlowData,
   colorProfile = 'standard',
   showCoordinate = true,
   showGrid = false,
@@ -145,7 +150,9 @@ export const VisualisationWrapper = ({
         </nav>
       </div>
 
-      {showSettingsPanel && (
+      {controlFlowData && <ControlFlowDiagram data={controlFlowData} />}
+
+      {showSettingsPanel && !controlFlowData && (
         <div className="absolute top-4 right-4 z-50">
           <CanvasSettings
             showCoordinate={localShowCoordinate}
@@ -160,7 +167,7 @@ export const VisualisationWrapper = ({
         </div>
       )}
 
-      {currentData && (
+      {currentData && !controlFlowData && (
         <Canvas
           gl={{
             antialias: true,
